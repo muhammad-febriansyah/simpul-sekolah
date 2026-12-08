@@ -1,0 +1,27 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\SchoolUnit;
+use App\Models\Subject;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends Factory<Subject>
+ */
+class SubjectFactory extends Factory
+{
+    /**
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'school_unit_id' => SchoolUnit::factory(),
+            'code' => strtoupper(fake()->bothify('MP-###')),
+            'name' => fake()->randomElement(['Matematika', 'Bahasa Indonesia', 'IPA', 'IPS', 'Bahasa Inggris']),
+            'category' => 'wajib',
+            'is_active' => true,
+        ];
+    }
+}
